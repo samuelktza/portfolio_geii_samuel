@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projets – Samuel Kuntz | Portfolio GEII</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Portfolio Samuel Kuntz</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="cv.html">CV</a>
+      <a href="projets.html" class="active">Projets</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="projets">
+      <h2>Projets académiques</h2>
+
+
+
+ 
+      <div class="project-card">
+        <h3>Conception d'un Thermomètre Numérique (SAE 1.01)</h3>
+        <p class="project-meta">BUT 1 – Semestre 1 | Durée : 72 heurs | Groupe de 2 étudiants</p>
+        
+        <h4>1. Contexte et Objectifs</h4>
+        <p>
+          Ce projet visait à concevoir un thermomètre d'intérieur autonome capable de mesurer et d'afficher la température ambiante. 
+          Le système devait respecter un cahier des charges précis : une plage de mesure de <strong>0 à 60 °C</strong> avec une précision de 1 °C, le tout affiché sur un écran 7 segments et alimenté par une pile 9V.
+        </p>
+
+        <figure style="margin: 20px 0; text-align: center;">
+            <img src="ducuments/schema_fonct.png" alt="Schéma fonctionnel du thermomètre" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <figcaption style="font-size: 0.9em; color: #666; margin-top: 5px;">Schéma fonctionnel de la chaîne d'acquisition </figcaption>
+        </figure>
+
+        <h4>2. Réalisation Technique</h4>
+        <p>Pour passer d'une grandeur physique (température) à un affichage numérique, nous avons mis en œuvre une chaîne d'acquisition complète :</p>
+        <ul>
+          <li><strong>Capteur :</strong> Utilisation d'un <em>LM335</em> (capteur analogique) délivrant une tension proportionnelle à la température (10mV/°K).</li>
+          <li><strong>Conditionnement du signal :</strong> Conception d'un étage analogique avec amplificateurs opérationnels (LM324). Nous avons réalisé un montage soustracteur et amplificateur pour adapter la tension du capteur (2,73V - 3,33V) à la plage du convertisseur (0 - 5V).</li>
+          <li><strong>Numérisation et Affichage :</strong> Conversion Analogique-Numérique (CAN), puis traitement via une mémoire programmable pour transcoder le signal binaire vers un affichage décimal 7 segments.</li>
+        </ul>
+
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+            <div style="flex: 1; min-width: 300px;">
+                <img src="ducuments/schema_elec.png" alt="Schéma électronique" style="width: 100%; border-radius: 8px;">
+                <p style="font-size: 0.8em; text-align: center;">Schéma structurel de l'étage d'amplification </p>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <img src="ducuments/prototype.jpg" alt="Prototype final sur breadboard" style="width: 100%; border-radius: 8px;">
+                <p style="font-size: 0.8em; text-align: center;">Prototype final fonctionnel </p>
+            </div>
+        </div>
+
+        <h4>3. Résultats et Compétences</h4>
+        <p>
+          <strong>Résultats :</strong> Le prototype final a permis de valider la linéarité du capteur. Nous avons obtenu une réponse linéaire conforme aux calculs théoriques.
+        </p>
+        <p>
+          <strong>Compétences développées :</strong>
+          <br>🛠️ <em>Techniques :</em> Dimensionnement de composants, câblage sur plaque labdeck, utilisation d'oscilloscope et multimètre, programmation de mémoire.
+          <br>🤝 <em>Transverses :</em> Travail en binôme, analyse des écarts théorique/pratique, rédaction d'un dossier technique.
+        </p>
+      </div>
+
+
+
+<div class="project-card">
+        <h3>Projet : Conception et Contrôle d'un Bras Robotisé (SAE 1.02)</h3>
+        <p class="project-meta">BUT 2 – Semestre 1 | Durée : 8 semaines | Groupe de 2 étudiants</p>
+        
+        <h4>1. Contexte et Objectifs</h4>
+        <p>
+          Ce projet avait pour but de concevoir et de programmer un bras robotique capable de réaliser une tâche d'automatisation. L'objectif principal était le <strong>tri de pièces de formes différentes (cylindriques et rectangulaires)</strong> pour les déposer dans des zones spécifiques.
+        </p>
+        
+        <figure style="margin: 20px 0; text-align: center;">
+            <img src="ducuments/bras_robot_prototype.jpeg" alt="Photo du bras robotisé" style="max-width: 100%; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <figcaption style="font-size: 0.9em; color: #666; margin-top: 5px;">Prototype du bras robotisé</figcaption>
+        </figure>
+
+        <h4>2. Réalisation Technique et Programmation</h4>
+        <p>L'architecture matérielle reposait sur un <strong>Automate ACE</strong> (Automatisme de Contrôle et d'Expérimentation) pour le traitement des signaux et la gestion des séquences logiques. C'est l'ACE qui pilotait directement les actionneurs.</p>
+        <ul>
+          <li><strong>Actionneurs :</strong> Pilotage de <strong>servomoteurs</strong> par signaux <strong>PWM</strong> (Pulse Width Modulation), connectés aux sorties de l'automate.</li>
+          <li><strong>Programmation (Flow Chart) :</strong> Le développement logiciel a été réalisé en utilisant <strong>Flow Charts</strong> (diagrammes à blocs). Cette méthode a permis de concevoir et de valider la séquence de tri de manière visuelle et structurée, simulant parfaitement la logique d'un système industriel.</li>
+          <li><strong>Arrêt d'Urgence (Sécurité) :</strong> Pour garantir la sécurité de l'opérateur et du matériel, un système d'arrêt d'urgence a été intégré. Il utilisait une entrée dédiée de l'Automate ACE pour déclencher immédiatement une <strong>séquence d'arrêt sécurisée</strong> dans le Flow Chart, assurant l'interruption immédiate et sécurisée du mouvement en cas d'anomalie.</li>
+        </ul>
+
+        <div style="display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+            <div style="flex: 1; min-width: 300px;">
+                <img src="ducuments/schema_servos_ace.jpeg" alt="Schéma de câblage de l'Automate ACE et Servomoteurs" style="width: 100%; border-radius: 8px;">
+                <p style="font-size: 0.8em; text-align: center;">Câblage de l'Automate ACE avec les actionneurs et capteurs</p>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <img src="ducuments/flow_chart_ace.png" alt="Capture d'écran du Flow Chart de l'ACE" style="width: 100%; border-radius: 8px;">
+                <p style="font-size: 0.8em; text-align: center;">Extrait du Flow Chart (diagramme à blocs) pour la logique de tri</p>
+            </div>
+        </div>
+
+        <h4>3. Résultats et Compétences</h4>
+        <p>
+          <strong>Résultats :</strong> Le prototype a atteint les objectifs fixés. Nous avons notamment validé la précision du positionnement et la <strong>fiabilité du système de tri</strong> des pièces cylindriques et rectangulaires. La programmation par Flow Chart a permis de garantir une logique claire et facilement maintenable.
+        </p>
+        <p>
+    <strong>Compétences développées :</strong>
+    <br>⚙️ <em>Automatisme Industriel :</em> Maîtrise de l'<strong>Automate ACE</strong>, programmation par <strong>Flow Chart</strong> (Grafcet/Diagramme à blocs), gestion des entrées/sorties et gestion de la <strong>sécurité (Arrêt d'Urgence)</strong>.
+    <br>💻 <em>Systèmes et Automatisme :</em> Compréhension et application de la <strong>commande par PWM</strong> pour le contrôle, câblage et interfaçage d'un système automatisé.
+    <br>🤝 <em>Transverses :</em> Travail d'équipe sur un projet long, rigueur dans le prototypage (câblage et intégration), analyse fonctionnelle d'un système complexe.
+	</p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Samuel Kuntz — Portfolio BUT GEII 2 | IUT de Vélizy
+  </footer>
+</body>
+</html>
